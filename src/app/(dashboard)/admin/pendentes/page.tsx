@@ -7,7 +7,7 @@ import { money, type Shipping } from "@/lib/shipping";
 type Submission = Shipping & {
   id: string; nome_loja: string; cidade: string; contato: string | null;
   nome_produto: string; categoria: string; unidade_medida: string;
-  ean: string | null; erro_aprovacao: string | null;
+  ean: string | null; ean_invalido_original: string | null; erro_aprovacao: string | null;
   preco: number; created_at: string;
 };
 
@@ -18,7 +18,7 @@ export default async function PendingSubmissionsPage({ searchParams }: {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login?redirectTo=/admin/pendentes");
   const { data, error } = await supabase.from("envios_pendentes")
-    .select("id,nome_loja,cidade,contato,frete_fixo,frete_gratis_acima,nome_produto,categoria,unidade_medida,preco,created_at,ean,erro_aprovacao")
+    .select("id,nome_loja,cidade,contato,frete_fixo,frete_gratis_acima,nome_produto,categoria,unidade_medida,preco,created_at,ean,ean_invalido_original,erro_aprovacao")
     .eq("status", "pendente").order("created_at");
   const { resultado } = await searchParams;
   const submissions = (data ?? []) as Submission[];
@@ -35,6 +35,7 @@ export default async function PendingSubmissionsPage({ searchParams }: {
           <li key={item.id} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
             <h3 className="text-lg font-bold">{item.nome_produto}</h3>
             <p className="mt-2 text-sm font-semibold">EAN: {item.ean || "Não informado"}</p>
+            {item.ean_invalido_original && <p role="alert" className="mt-2 rounded border border-amber-300 p-3 text-sm text-amber-900">EAN informado inválido: {item.ean_invalido_original}. O código foi removido para impedir vínculo automático.</p>}
             {item.erro_aprovacao && <p role="alert" className="mt-2 rounded border border-red-300 p-3 text-sm text-red-800">{item.erro_aprovacao}</p>}
             <p>{item.categoria} · {item.unidade_medida}</p>
             <p className="mt-2 font-semibold">{Number(item.preco).toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}</p>
