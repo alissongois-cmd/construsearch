@@ -46,6 +46,9 @@ create policy "Admins manage catalog EANs" on public.catalogo_eans
   for all to authenticated using (public.is_catalog_admin())
   with check (public.is_catalog_admin());
 
+alter table public.envios_pendentes add column if not exists ean_invalido_original text;
+grant select (ean_invalido_original) on public.envios_pendentes to authenticated;
+
 alter table public.materiais add column if not exists vinculo_origem text;
 alter table public.materiais drop constraint if exists materiais_vinculo_origem_check;
 alter table public.materiais add constraint materiais_vinculo_origem_check
@@ -235,12 +238,15 @@ begin
   if new.ean is not null and pg_catalog.btrim(new.ean) <> '' then
     v_ean := public.normalizar_ean_gtin(new.ean);
     if v_ean is null then
-      raise exception 'EAN inválido no envio: informe GTIN-8, GTIN-12, GTIN-13 ou GTIN-14 com dígito verificador válido.'
-        using errcode = '22023';
+      new.ean_invalido_original := new.ean;
+      new.ean := null;
+    else
+      new.ean := v_ean;
+      new.ean_invalido_original := null;
     end if;
-    new.ean := v_ean;
   else
     new.ean := null;
+    new.ean_invalido_original := null;
   end if;
   return new;
 end;

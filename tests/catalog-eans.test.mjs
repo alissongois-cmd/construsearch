@@ -33,3 +33,24 @@ test("migration preserves invalid legacy EANs before normalizing columns", () =>
   assert.match(sql, /marcar_vinculo_catalogo_manual[\s\S]*?pg_trigger_depth\(\) <= 1[\s\S]*?vinculo_origem := 'manual'/);
   assert.match(sql, /current_setting\('app\.catalog_ean_link'/);
 });
+
+test("invalid submission EAN is retained for admin review and nulled", () => {
+  const sql = readFileSync(new URL("../supabase/migrations/20261025000000_catalog_eans_auto_link.sql", import.meta.url), "utf8");
+  const trigger = sql.slice(sql.indexOf("create or replace function public.normalizar_ean_envio_trigger"), sql.indexOf("drop trigger if exists normalizar_ean_envio"));
+  assert.match(sql, /add column if not exists ean_invalido_original text/);
+  assert.match(trigger, /new\.ean_invalido_original := new\.ean/);
+  assert.match(trigger, /new\.ean := null/);
+  assert.doesNotMatch(trigger, /raise exception/i);
+  assert.match(sql, /drop trigger if exists normalizar_ean_catalogo on public\.catalogo_imagens;[\s\S]*?create trigger normalizar_ean_catalogo/i);
+});
+
+test("all automatic material EAN link routines set the transaction-local bypass flag", () => {
+  const sql = readFileSync(new URL("../supabase/migrations/20261025000000_catalog_eans_auto_link.sql", import.meta.url), "utf8");
+  for (const name of ["aplicar_vinculo_ean_material", "vincular_materiais_por_ean", "revincular_materiais_ao_inserir_ean_catalogo"]) {
+    const start = sql.indexOf("create or replace function public." + name);
+    assert.notEqual(start, -1, name + " exists");
+    const end = sql.indexOf("$$;", sql.indexOf("as $$", start) + 4);
+    const body = sql.slice(start, end);
+    assert.match(body, /set_config\('app\.catalog_ean_link', 'on', true\)/, name);
+  }
+});
