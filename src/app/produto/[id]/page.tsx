@@ -190,7 +190,7 @@ export default async function ProductPage({ params }: PageProps) {
                           {freeAbove !== null && Number.isFinite(freeAbove) ? `Frete grátis acima de ${currency.format(freeAbove)}` : null}
                         </p>
                       )}
-                      {store?.contato && <p className="mt-2 text-xs text-ash">Contato: <a className="font-bold text-carbon underline underline-offset-2" href={store.contato}>{store.contato}</a></p>}
+                      {store?.contato && <p className="mt-2 text-xs text-ash">Contato: <span className="font-bold text-carbon">{store.contato}</span></p>}
                     </div>
                     <p className="shrink-0 text-2xl font-bold text-carbon">{Number.isFinite(price) ? currency.format(price) : "Preço indisponível"}</p>
                   </li>
