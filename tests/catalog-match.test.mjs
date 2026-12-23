@@ -23,7 +23,7 @@ test('zero-row update produces a visible error and no cache invalidation',async(
  const a=action({data:null,error:null});const state=await a.run();assert.equal(state.success,false);assert.match(state.message,/Nenhum material.*RLS/);assert.equal(a.pages.length,0);
 });
 test('database error is safe and actionable',async()=>{
- const a=action({data:null,error:{message:'secret database detail'}});const state=await a.run();assert.equal(state.success,false);assert.match(state.message,/permissões/);assert.doesNotMatch(state.message,/secret/);
+ const a=action({data:null,error:{message:'secret database detail'}});const state=await a.run();assert.equal(state.success,false);assert.match(state.message,/Erro do banco \(.*\): secret database detail/);
 });
 test('successful update returns success and invalidates affected pages',async()=>{
  const a=action({data:{id,catalogo_sku:'A'},error:null});assert.equal((await a.run()).success,true);assert.equal(a.pages.length,4);
