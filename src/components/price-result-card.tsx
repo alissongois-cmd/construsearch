@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MaterialImage } from "./material-image";
 const currency = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -49,6 +50,7 @@ type PriceResultCardProps = {
   price: number;
   updatedAt: string;
   isBestPrice: boolean;
+  href?: string;
 };
 
 export function PriceResultCard({
@@ -62,6 +64,7 @@ export function PriceResultCard({
   price,
   updatedAt,
   isBestPrice,
+  href,
 }: PriceResultCardProps) {
   const update = getUpdateLabel(updatedAt);
 
@@ -72,11 +75,17 @@ export function PriceResultCard({
       }`}
     >
       <div className="flex items-start gap-3 sm:gap-4">
-        <MaterialImage name={material} upload={imageUrl} ean={eanImageUrl} catalog={catalogImageUrl} category={categoryImageUrl} className="w-20 sm:w-24" />
+        {href ? (
+          <Link href={href} aria-label={material} className="rounded-sm outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-carbon">
+            <MaterialImage name={material} upload={imageUrl} ean={eanImageUrl} catalog={catalogImageUrl} category={categoryImageUrl} className="w-20 sm:w-24" />
+          </Link>
+        ) : (
+          <MaterialImage name={material} upload={imageUrl} ean={eanImageUrl} catalog={catalogImageUrl} category={categoryImageUrl} className="w-20 sm:w-24" />
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
             <h3 className="text-base font-bold leading-snug text-carbon">
-              {material}
+              {href ? <Link href={href} className="rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-carbon">{material}</Link> : material}
             </h3>
             {isBestPrice && (
               <span className="shrink-0 border border-best px-2 py-1 text-xs font-bold text-best">
