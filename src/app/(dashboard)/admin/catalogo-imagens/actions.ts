@@ -54,7 +54,7 @@ export async function confirmCatalogMatch(_previous:{success:boolean;message:str
     const {data,error}=await supabase.from("materiais").update({catalogo_sku:sku,vinculo_origem:"manual"}).eq("id",id).select("id,catalogo_sku").maybeSingle();
     if(error){
       console.error("[catalogo.vincular] Erro original do Supabase:", {code:error.code,message:error.message});
-      return {success:false,message:`Supabase ${error.code}: ${error.message}`};
+      return {success:false,message:`Não foi possível confirmar o vínculo. Erro do banco (${error.code || "sem código"}): ${error.message}`};
     }
     if(!data||data.id!==id||data.catalogo_sku!==sku)
       return {success:false,message:"Nenhum material foi atualizado. O material pode ter sido removido ou seu acesso foi bloqueado pelas políticas do banco (RLS)."};
