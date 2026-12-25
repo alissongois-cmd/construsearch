@@ -139,6 +139,7 @@ export default async function Home({
                     return (
                       <PriceResultCard
                         key={`${material?.nome}-${store?.nome}-${result.data_atualizacao}-${index}`}
+                        href={material?.id ? `/produto/${material.id}` : undefined}
                         material={material?.nome ?? "Material não identificado"}
                         imageUrl={material?.imagem_url ?? null}
                         eanImageUrl={material?.imagem_ean_url}

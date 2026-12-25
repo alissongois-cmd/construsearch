@@ -314,7 +314,7 @@ test("optional EAN supports every GTIN length and preserves leading zeros", asyn
     const { submit, stored }=submissionAction();
     const form=validForm(`nome,preco,ean\nProduto,32.90,${ean.slice(0,3)} ${ean.slice(3,6)}-${ean.slice(6)}\nSem código,20,`);
     assert.equal((await submit(state,form)).received,2);
-    assert.equal(stored[0].ean,ean);
+    assert.equal(stored[0].ean,ean.padStart(14,"0"));
     assert.equal(stored[1].ean,null);
   }
 });
@@ -337,7 +337,7 @@ test("invalid EAN is a row error; valid rows still submit", async () => {
     assert.equal(result.received,1);
     assert.equal(result.ignored[0].line,2);
     assert.match(result.ignored[0].reason,/EAN:/);
-    assert.equal(stored[0].ean,good);
+    assert.equal(stored[0].ean,good.padStart(14,"0"));
   }
 });
 test("missing and duplicate headers are actionable; invalid UTF-8 is rejected", () => {
@@ -353,5 +353,5 @@ test("old four-column template stays valid; XLSX EAN stays text", async () => {
   const ean=gtin("0123456789012");
   const action=submissionAction();
   const result=await action.submit(state,validForm(xlsxFile([["Nome do produto","Valor","EAN"],["Produto",32.9,ean]]),"produtos.xlsx"));
-  assert.equal(result.received,1);assert.equal(action.stored[0].ean,ean);
+  assert.equal(result.received,1);assert.equal(action.stored[0].ean,ean.padStart(14,"0"));
 });
