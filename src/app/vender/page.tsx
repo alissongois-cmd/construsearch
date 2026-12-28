@@ -72,7 +72,7 @@ export default function SellPage() {
           <p className="mt-2 text-sm leading-relaxed text-ash">Envie uma mensagem para a equipe do ObraSearch ou faça seu cadastro para começar.</p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <Link href="/cadastrar-produto" className="inline-flex min-h-11 items-center justify-center rounded-[4px] bg-carbon px-5 py-3 text-sm font-bold text-white hover:opacity-90">Quero cadastrar minha loja</Link>
-            <a href="mailto:%5BSEU%20E-MAIL%20DE%20CONTATO%5D" className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-carbon px-5 py-3 text-sm font-bold text-carbon hover:bg-mist">Falar com a equipe</a>
+            <a href="mailto:contato.obrasearch@gmail.com" className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-carbon px-5 py-3 text-sm font-bold text-carbon hover:bg-mist">Falar com a equipe</a>
           </div>
           {/* TODO: inserir link/número oficial de WhatsApp quando o canal de atendimento estiver definido. */}
         </section>
