@@ -55,6 +55,7 @@ export function Header() {
           <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3">
             <Link href="/lista" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Lista de compras</Link>
             <Link href="/cadastrar-produto" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Cadastrar produto</Link>
+            <Link href="/vender" className="px-1 py-3 text-ash underline-offset-4 hover:text-carbon hover:underline">Quer vender no ObraSearch?</Link>
           </div>
           <div className="flex items-center gap-4 border-t border-mist pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
             <Link href="/login" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Entrar</Link>
