@@ -14,18 +14,18 @@ export function Header() {
   }, [pathname]);
 
   return (
-    <header className="border-b border-carbon bg-paper">
+    <header className="border-b border-mist bg-paper">
       <div className="mx-auto flex min-h-16 max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-sm text-carbon"
-          aria-label="OBRASEARCH — página inicial"
+          className="flex shrink-0 items-center gap-2 rounded-sm"
+          aria-label="ObraSearch"
         >
-          <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 28V12L16 4l12 8v16H4Z" />
-            <path d="M11 28V15h10v13M11 20h10M16 15v13" />
-          </svg>
-          <span className="text-lg font-bold tracking-[-0.04em] sm:text-xl">OBRASEARCH</span>
+          <img
+            src="/obrasearch-logo-transparente.PNG"
+            alt="ObraSearch"
+            className="h-8 w-auto object-contain sm:h-11"
+          />
         </Link>
         <button
           ref={toggle}
@@ -34,7 +34,7 @@ export function Header() {
           aria-controls="header-navigation"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           onClick={() => setOpen(!open)}
-          className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-mist text-carbon hover:bg-bone lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-mist text-carbon transition-colors hover:border-orange hover:bg-orange-soft lg:hidden"
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             {open ? <path d="m6 6 12 12M6 18 18 6" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
@@ -53,13 +53,13 @@ export function Header() {
           }}
         >
           <div className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3">
-            <Link href="/lista" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Lista de compras</Link>
-            <Link href="/cadastrar-produto" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Cadastrar produto</Link>
-            <Link href="/vender" className="px-1 py-3 text-ash underline-offset-4 hover:text-carbon hover:underline">Quer vender no ObraSearch?</Link>
+            <Link href="/lista" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:text-orange hover:underline">Lista de compras</Link>
+            <Link href="/cadastrar-produto" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:text-orange hover:underline">Cadastrar produto</Link>
+            <Link href="/vender" className="px-1 py-3 text-ash underline-offset-4 hover:text-orange hover:underline">Quer vender no ObraSearch?</Link>
           </div>
           <div className="flex items-center gap-4 border-t border-mist pt-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <Link href="/login" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:underline">Entrar</Link>
-            <Link href="/cadastro" className="rounded-[4px] border border-carbon px-3 py-3 font-bold text-carbon hover:bg-bone">Criar conta</Link>
+            <Link href="/login" className="px-1 py-3 font-bold text-carbon underline-offset-4 hover:text-orange hover:underline">Entrar</Link>
+            <Link href="/cadastro" className="rounded-[4px] bg-orange px-3 py-3 font-bold text-white transition-colors hover:bg-orange-dark">Criar conta</Link>
           </div>
         </nav>
       </div>

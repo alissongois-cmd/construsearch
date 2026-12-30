@@ -170,13 +170,14 @@ export default async function ProductPage({ params }: PageProps) {
                 const update = getUpdateLabel(offer.data_atualizacao);
                 const freight = store?.frete_fixo != null ? Number(store.frete_fixo) : null;
                 const freeAbove = store?.frete_gratis_acima != null ? Number(store.frete_gratis_acima) : null;
+                const isBestPrice = index === 0 && Number.isFinite(bestPrice) && price === bestPrice;
                 return (
-                  <li key={`${store?.nome ?? "loja"}-${offer.data_atualizacao}-${index}`} className="flex flex-col gap-4 border border-mist bg-paper p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                  <li key={`${store?.nome ?? "loja"}-${offer.data_atualizacao}-${index}`} className={`flex flex-col gap-4 border bg-paper p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${isBestPrice ? "border-orange" : "border-mist"}`}>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-bold text-carbon">{store?.nome ?? "Loja não identificada"}</h3>
-                        {index === 0 && Number.isFinite(bestPrice) && price === bestPrice && (
-                          <span className="border border-best px-2 py-1 text-xs font-bold text-best">Melhor preço</span>
+                        {isBestPrice && (
+                          <span className="border border-orange px-2 py-1 text-xs font-bold text-orange">Melhor preço</span>
                         )}
                       </div>
                       <p className="mt-1 text-sm text-ash">{store?.cidade ?? "Cidade não informada"}</p>
@@ -192,7 +193,7 @@ export default async function ProductPage({ params }: PageProps) {
                       )}
                       {store?.contato && <p className="mt-2 text-xs text-ash">Contato: <span className="font-bold text-carbon">{store.contato}</span></p>}
                     </div>
-                    <p className="shrink-0 text-2xl font-bold text-carbon">{Number.isFinite(price) ? currency.format(price) : "Preço indisponível"}</p>
+                    <p className={`shrink-0 text-2xl font-bold ${isBestPrice ? "text-orange" : "text-carbon"}`}>{Number.isFinite(price) ? currency.format(price) : "Preço indisponível"}</p>
                   </li>
                 );
               })}

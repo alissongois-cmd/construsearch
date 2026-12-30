@@ -5,12 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        carbon: "#000000",
-        paper: "#ffffff",
-        bone: "#f0f0f0",
-        mist: "#dddddd",
-        ash: "#999999",
-        best: "#1B5E3A",
+        carbon: "#17191C",
+        paper: "#FFFFFF",
+        bone: "#F4F4F2",
+        mist: "#D9DADD",
+        ash: "#73777D",
+        orange: "#F0642B",
+        "orange-dark": "#D94F1B",
+        "orange-soft": "#FFF0E9",
       },
     },
   },
