@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#ffffff",
+  themeColor: "#17191c",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body data-ui-version="editorial-v1"><ShoppingListProvider>{children}<Footer /></ShoppingListProvider></body>
+      <body data-ui-version="editorial-v2"><ShoppingListProvider>{children}<Footer /></ShoppingListProvider></body>
     </html>
   );
 }
