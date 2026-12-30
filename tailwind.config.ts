@@ -13,7 +13,6 @@ const config: Config = {
         orange: "#F0642B",
         "orange-dark": "#D94F1B",
         "orange-soft": "#FFF0E9",
-        best: "#1B5E3A",
       },
     },
   },
