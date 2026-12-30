@@ -71,7 +71,7 @@ export function PriceResultCard({
   return (
     <li
       className={`relative flex min-h-44 flex-col justify-between border border-mist bg-paper p-4 sm:p-5 ${
-        isBestPrice ? "border-l-[3px] border-l-best" : ""
+        isBestPrice ? "border-l-[3px] border-l-orange" : ""
       }`}
     >
       <div className="flex items-start gap-3 sm:gap-4">
@@ -88,7 +88,7 @@ export function PriceResultCard({
               {href ? <Link href={href} className="rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-carbon">{material}</Link> : material}
             </h3>
             {isBestPrice && (
-              <span className="shrink-0 border border-best px-2 py-1 text-xs font-bold text-best">
+              <span className="shrink-0 border border-orange px-2 py-1 text-xs font-bold text-orange">
                 Melhor preço
               </span>
             )}
@@ -103,7 +103,7 @@ export function PriceResultCard({
 
       <div className="mt-6 flex flex-col gap-1 border-t border-mist pt-3">
         <p
-          className={`text-xl font-bold leading-snug ${isBestPrice ? "text-best" : "text-carbon"}`}
+          className={`text-xl font-bold leading-snug ${isBestPrice ? "text-orange" : "text-carbon"}`}
         >
           {Number.isFinite(price) ? currency.format(price) : "Preço indisponível"}
         </p>
