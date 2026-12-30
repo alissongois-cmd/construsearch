@@ -18,12 +18,14 @@ export function Header() {
       <div className="mx-auto flex min-h-16 max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 rounded-sm text-carbon"
-          aria-label="OBRASEARCH — página inicial"
+          className="flex shrink-0 items-center gap-2 rounded-sm"
+          aria-label="ObraSearch"
         >
-          <span className="text-lg font-black tracking-[-0.055em] sm:text-xl">
-            OBRA<span className="text-orange">SEARCH</span>
-          </span>
+          <img
+            src="/obrasearch-logo-transparente.PNG"
+            alt="ObraSearch"
+            className="h-8 w-auto object-contain sm:h-11"
+          />
         </Link>
         <button
           ref={toggle}
