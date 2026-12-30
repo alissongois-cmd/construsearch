@@ -5,8 +5,12 @@ export function Footer() {
     <footer className="border-t border-carbon bg-carbon text-white">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-7 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div className="flex flex-col gap-2">
-          <Link href="/" aria-label="ObraSearch — página inicial" className="w-fit text-xl font-black tracking-[-0.055em] text-white">
-            OBRA<span className="text-orange">SEARCH</span>
+          <Link href="/" aria-label="ObraSearch" className="w-fit">
+            <img
+              src="/obrasearch-logo-fundo-escuro.PNG"
+              alt="ObraSearch"
+              className="h-8 w-auto object-contain sm:h-11"
+            />
           </Link>
           <p className="text-xs text-gray-300">Pesquisa e comparação de materiais de construção.</p>
         </div>
